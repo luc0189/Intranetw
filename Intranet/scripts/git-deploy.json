@@ -1,0 +1,12 @@
+{
+  "repoUrl": "https://github.com/luc0189/Intranetw.git",
+  "rama": "nuevoequipo",
+  "carpetaClon": "C:\\AppsFor\\Intranet",
+  "proyectoRelativo": "Intranet",
+  "rutaSitioServidor": "C:\\inetpub\\wwwroot\\publish_web",
+  "appPool": "intranet_",
+  "excluirWebConfig": true,
+  "configuracion": "Release",
+  "plataforma": "x86",
+  "intervaloMinutos": 2
+}

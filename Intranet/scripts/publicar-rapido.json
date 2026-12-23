@@ -1,0 +1,10 @@
+{
+  "referenciaPublicada": "publish_web",
+  "salidaDelta": "publish_delta",
+  "destinoRemoto": "",
+  "rutaSitioServidor": "C:\\inetpub\\wwwroot\\publish_web",
+  "appPool": "intranet_",
+  "excluirWebConfig": true,
+  "configuracion": "Release",
+  "plataforma": "x86"
+}

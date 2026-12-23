@@ -9,7 +9,79 @@
    <head>
         <title>LCSystem 3 | Actas de Entrega</title>
     </head>
- 
+    <style type="text/css">
+        .acta-print-modal {
+            padding: 0 !important;
+        }
+
+        .acta-print-dialog {
+            width: 96vw !important;
+            max-width: 96vw !important;
+            height: 94vh;
+            margin: 2vh auto !important;
+        }
+
+        .acta-print-dialog .modal-content {
+            height: 94vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .acta-print-dialog .modal-header {
+            flex: 0 0 auto;
+        }
+
+        .acta-print-dialog .modal-body,
+        .acta-print-dialog .card,
+        .acta-print-dialog .card-body,
+        .acta-print-viewer {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .acta-print-dialog .modal-body {
+            overflow: auto;
+            padding: 0.5rem;
+        }
+
+        .acta-print-dialog .card {
+            margin-bottom: 0;
+            height: 100%;
+        }
+
+        .acta-print-viewer {
+            width: 100%;
+            height: calc(94vh - 96px);
+            overflow: auto;
+        }
+
+        .acta-print-viewer > div,
+        .acta-print-viewer > div > table {
+            width: 100% !important;
+            max-width: 100%;
+            height: 100% !important;
+        }
+
+        .acta-print-viewer table {
+            width: 100% !important;
+            max-width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .acta-print-dialog,
+            .acta-print-dialog .modal-content {
+                width: 100vw !important;
+                max-width: 100vw !important;
+                height: 100vh;
+                margin: 0 !important;
+            }
+
+            .acta-print-viewer {
+                height: calc(100vh - 88px);
+                overflow: auto;
+            }
+        }
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -32,8 +104,8 @@
                 </div>
             </div>
         </section>
-       <div class="modal fade show " id="Imprime" style="display: block;" runat="server">
-                    <div class="modal-dialog modal-lg modalprint " runat="server">
+       <div class="modal fade show acta-print-modal" id="Imprime" style="display: block;" runat="server">
+                    <div class="modal-dialog modalprint acta-print-dialog" runat="server">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h4 class="modal-title">Imprimir</h4>
@@ -47,8 +119,8 @@
                             </div>
                             <div class="modal-body">
                                 <div class="card card-body">
-                                    <div class="table-responsive-lg">
-                                         <rsweb:ReportViewer ID="ReportViewer1" runat="server" BackColor="" ClientIDMode="AutoID" HighlightBackgroundColor="White" InternalBorderColor="204, 204, 204" InternalBorderStyle="Solid" InternalBorderWidth="1px" LinkActiveColor="" LinkActiveHoverColor="" LinkDisabledColor="" PrimaryButtonBackgroundColor="" PrimaryButtonForegroundColor="" PrimaryButtonHoverBackgroundColor="" PrimaryButtonHoverForegroundColor="" SecondaryButtonBackgroundColor="" SecondaryButtonForegroundColor="" SecondaryButtonHoverBackgroundColor="" SecondaryButtonHoverForegroundColor="" SplitterBackColor="Azure" ToolbarDividerColor="" ToolbarForegroundColor="" ToolbarForegroundDisabledColor="" ToolbarHoverBackgroundColor="" ToolbarHoverForegroundColor="" ToolBarItemBorderColor="" ToolBarItemBorderStyle="Solid" ToolBarItemBorderWidth="1px" ToolBarItemHoverBackColor="" ToolBarItemPressedBorderColor="51, 102, 153" ToolBarItemPressedBorderStyle="Solid" ToolBarItemPressedBorderWidth="1px" ToolBarItemPressedHoverBackColor="153, 187, 226" Style="" Width="100%" ShowBackButton="False" ShowFindControls="False" ShowRefreshButton="False" ShowZoomControl="False">
+                                    <div class="acta-print-viewer">
+                                         <rsweb:ReportViewer ID="ReportViewer1" runat="server" BackColor="" ClientIDMode="AutoID" HighlightBackgroundColor="White" InternalBorderColor="204, 204, 204" InternalBorderStyle="Solid" InternalBorderWidth="1px" LinkActiveColor="" LinkActiveHoverColor="" LinkDisabledColor="" PrimaryButtonBackgroundColor="" PrimaryButtonForegroundColor="" PrimaryButtonHoverBackgroundColor="" PrimaryButtonHoverForegroundColor="" SecondaryButtonBackgroundColor="" SecondaryButtonForegroundColor="" SecondaryButtonHoverBackgroundColor="" SecondaryButtonHoverForegroundColor="" SplitterBackColor="Azure" ToolbarDividerColor="" ToolbarForegroundColor="" ToolbarForegroundDisabledColor="" ToolbarHoverBackgroundColor="" ToolbarHoverForegroundColor="" ToolBarItemBorderColor="" ToolBarItemBorderStyle="Solid" ToolBarItemBorderWidth="1px" ToolBarItemHoverBackColor="" ToolBarItemPressedBorderColor="51, 102, 153" ToolBarItemPressedBorderStyle="Solid" ToolBarItemPressedBorderWidth="1px" ToolBarItemPressedHoverBackColor="153, 187, 226" Style="" Width="100%" Height="100%" ShowBackButton="False" ShowFindControls="False" ShowRefreshButton="False" ShowZoomControl="True" ShowPrintButton="True" ShowExportControls="True">
                                     <LocalReport ReportPath="Vista\actas.rdlc">
                                     </LocalReport>
                                 </rsweb:ReportViewer>

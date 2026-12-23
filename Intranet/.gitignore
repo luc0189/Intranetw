@@ -9,3 +9,11 @@
 ad.js
 TODO
 test.html
+bin/
+obj/
+*.user
+*.suo
+packages/
+publish_delta/
+_restore_publish_web/
+_restore_delta/
