@@ -6466,6 +6466,7 @@
     <Content Include="Gruntfile.js" />
     <Content Include="index.html" />
     <Content Include="index2.html" />
+    <Content Include="Global.asax" />
     <Content Include="Login.aspx" />
     <Content Include="starter.html" />
     <Content Include="Web.config">
@@ -6498,6 +6499,9 @@
     </Compile>
     <Compile Include="Inactivos.aspx.designer.cs">
       <DependentUpon>Inactivos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>

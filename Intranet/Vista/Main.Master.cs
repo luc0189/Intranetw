@@ -17,21 +17,24 @@ namespace Intranet.Vista
         String profi = "";
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!Page.IsPostBack)
+            // Verifica si la sesión ha expirado antes de acceder a cualquier variable de sesión
+            if (Session["USUARIO"] == null || Session["BD"] == null ||
+                string.IsNullOrWhiteSpace(Convert.ToString(Session["USUARIO"])) ||
+                string.IsNullOrWhiteSpace(Convert.ToString(Session["BD"])))
             {
-                A4.Visible = false;
-                // Verifica si la sesión ha expirado antes de acceder a cualquier variable de sesión
-                if (Session["USUARIO"] == null || Session["BD"] == null)
-                {
-                    string mensaje = "Se ha terminado su sesión";
-                    string script = $@"<script type='text/javascript'>
+                string mensaje = "Se ha terminado su sesión";
+                string script = $@"<script type='text/javascript'>
                     alert('Error: {mensaje}');
                         </script>";
 
-                    ScriptManager.RegisterStartupScript(this, typeof(Page), "alerta", script, false);
-                    Response.Redirect("~/Login.aspx");
-                    return;
-                }
+                ScriptManager.RegisterStartupScript(this, typeof(Page), "alerta", script, false);
+                Response.Redirect("~/Login.aspx");
+                return;
+            }
+
+            if (!Page.IsPostBack)
+            {
+                A4.Visible = false;
 
                 try
                 {
