@@ -3623,5 +3623,27 @@ namespace Intranet.modelo
                 "barrido_precios.barp_fecha as Fecha from barrido_precios";
             return dataload.sqlconsulta(sql);
         }
+        public DataSet EjecutarConsultaTelefonos()
+        {
+            string sql = "select concat('+57',telefono) tel1 from tercero where datosextra2 like '%\"Type\":2,\"Granted\":true,%' group by telefono order by telefono asc";
+            return dataload.sqlconsulta(sql);
+        }
+        public DataSet GetArticulosGroupID(string gID)
+        {
+            string sql = "SELECT " +
+                "      p.articuloID as PLU," +
+                "    a.detalle as Nombre," +
+                "      p.putilidadauto as Utilidad," +
+                "    g.nombre as Grupo" +
+                " FROM precio p " +
+                " INNER JOIN articulo a ON a.codigo = p.articuloID " +
+                " INNER JOIN grupo g ON g.codigo = a.grupoID " +
+                $" WHERE a.grupoID = '{gID}' " +
+                " group by p.articuloID, " +
+                " a.detalle, " +
+                " p.putilidadauto, " +
+                " g.nombre;";
+            return dataload.sqlconsulta(sql);
+        }
     }
 }

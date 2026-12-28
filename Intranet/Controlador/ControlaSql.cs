@@ -79,6 +79,27 @@ namespace Intranet.Controlador
                 throw e;
             }
         }
+        public string GetRespuestaAplicarcambioutilidad(string codigo,int putilidad)
+        {
+            using (SqlConnection conn = new SqlConnection(
+                     "Data Source=192.168.1.113,7433;Initial Catalog=supermio;Persist Security Info=True;User ID=l.sanchez;Password=Team0103;User Instance=False"))
+            {
+                using (SqlCommand cmd = new SqlCommand("spActualizarUtilidadPorGrupoLC", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@GrupoID", codigo);
+                    cmd.Parameters.AddWithValue("@NuevaPUtilidad", putilidad);
+
+                    conn.Open();
+
+                    object result = cmd.ExecuteScalar();
+
+                    return result?.ToString() ?? "No se recibió respuesta del procedimiento.";
+                }
+            }
+
+        }
         public string GetRespuestaDocRelacionados(string fecha)
         {
             using (SqlConnection conn = new SqlConnection("Data Source=192.168.1.113,7433;Initial Catalog=supermio;Persist Security Info=True;User ID=l.sanchez;Password=Team0103;User Instance=False"))
