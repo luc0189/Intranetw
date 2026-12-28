@@ -2,7 +2,7 @@
 
 <!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="es-CO" xmlns="http://www.w3.org/1999/xhtml">
   <head runat="server">
     <!-- Required meta tags -->
     <meta charset="utf-8"/>
