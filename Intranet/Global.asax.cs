@@ -9,7 +9,16 @@ namespace Intranet
         {
             ".css", ".js", ".map", ".png", ".jpg", ".jpeg", ".gif", ".webp",
             ".ico", ".svg", ".woff", ".woff2", ".ttf", ".eot", ".html", ".htm",
-            ".txt", ".xml", ".json"
+            ".txt", ".xml", ".json", ".mp3"
+        };
+
+        private static readonly string[] PriceConsultantPages =
+        {
+            "Consultor.aspx",
+            "Consultor13.aspx",
+            "Consultor16.aspx",
+            "ConsultorV.aspx",
+            "Con16.aspx"
         };
 
         protected void Application_AcquireRequestState(object sender, EventArgs e)
@@ -44,6 +53,11 @@ namespace Intranet
                 return true;
             }
 
+            if (IsPriceConsultantRequest(path))
+            {
+                return true;
+            }
+
             if (path.IndexOf(".axd", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 return true;
@@ -53,6 +67,25 @@ namespace Intranet
             for (int i = 0; i < PublicExtensions.Length; i++)
             {
                 if (extension.Equals(PublicExtensions[i], StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool IsPriceConsultantRequest(string path)
+        {
+            if (path.IndexOf("/Vista/Sistema/", StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                return false;
+            }
+
+            string fileName = VirtualPathUtility.GetFileName(path) ?? string.Empty;
+            for (int i = 0; i < PriceConsultantPages.Length; i++)
+            {
+                if (fileName.Equals(PriceConsultantPages[i], StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }
